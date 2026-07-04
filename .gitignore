@@ -1,0 +1,16 @@
+.idea
+.mypy_cache
+.pytest_cache
+htmlcov
+__pycache__
+*.pyc
+*.egg-info
+.coverage
+.coverage.*
+
+# Frontend
+node_modules
+dist
+
+# Local secrets
+.env

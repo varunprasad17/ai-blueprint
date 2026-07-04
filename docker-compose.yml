@@ -1,0 +1,28 @@
+# Runs the whole demo: a React button that talks to a FastAPI backend,
+# which talks to Google's Gemini AI.
+#
+# Ports are set to 8090 (backend) and 5180 (frontend) instead of the usual
+# 8000/5173, to avoid clashing with other services already running on this
+# machine (e.g. a live site on 80/443).
+#
+# Usage:
+#   1. Copy backend/.env.example to backend/.env and add your Gemini API key.
+#   2. Run: docker compose up --build
+#   3. Open http://localhost:5180 and click "Say hi to AI".
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "8090:8000"
+    env_file:
+      - backend/.env
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_BACKEND_URL: http://localhost:8090
+    ports:
+      - "5180:5173"
+    depends_on:
+      - backend

@@ -1,0 +1,62 @@
+[project]
+name = "ai-backend"
+version = "1.0.0"
+description = "Minimal FastAPI + Gemini backend blueprint"
+requires-python = ">=3.10"
+dependencies = [
+    "fastapi",
+    "uvicorn[standard]",
+    "google-genai",
+]
+
+[dependency-groups]
+test = [
+    "pytest",
+    "pytest-asyncio",
+    "pytest-cov",
+    "pytest-randomly",
+]
+type_check = [
+    "mypy",
+]
+lint = [
+    "ruff",
+]
+
+[build-system]
+requires = ["uv_build>=0.10.0,<0.11.0"]
+build-backend = "uv_build"
+
+[tool.uv]
+default-groups = "all"
+
+[tool.mypy]
+ignore_missing_imports = true
+strict = true
+enable_error_code = ["deprecated", "exhaustive-match", "explicit-override"]
+
+[tool.ruff]
+line-length = 99
+src = ["src"]
+
+[tool.ruff.lint]
+select = [
+    "F", "E", "I", "N", "UP", "RUF", "B", "C4", "ISC", "PIE", "PT", "PTH", "SIM", "TID",
+]
+extend-ignore = ["RUF005", "RUF012"]
+unfixable = ["F401"]
+
+[tool.ruff.lint.isort]
+force-sort-within-sections = true
+split-on-trailing-comma = false
+
+[tool.ruff.lint.flake8-tidy-imports]
+ban-relative-imports = "all"
+
+[tool.pytest.ini_options]
+addopts = ["--strict-config", "--strict-markers"]
+xfail_strict = true
+asyncio_mode = "auto"
+
+[tool.coverage.run]
+branch = true
