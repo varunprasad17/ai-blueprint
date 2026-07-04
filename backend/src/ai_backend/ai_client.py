@@ -3,7 +3,7 @@
 import os
 import random
 
-from google import genai
+from google import genai as genai
 from google.genai import types
 
 
